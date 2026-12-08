@@ -1,0 +1,28 @@
+import { messages as m } from "@/shared/i18n";
+import { FOLLOW_UP_DAYS } from "@/features/board";
+
+## Schnellfilter
+
+Oben zählt die Übersicht deine Bewerbungen: **{m.board.counters.gesamt}**, **{m.board.counters.laufend}**, **{m.board.counters.imGespraech}** und **{m.board.counters.absagen}**. {m.board.counters.filterHint}.
+
+- **{m.board.counters.laufend}** sind alle, die unterwegs sind: von **{m.status.abgeschickt}** bis **{m.status.angebot}**.
+- **{m.board.counters.imGespraech}** sind **{m.status.gespraech_vereinbart}** und **{m.status.zweites_gespraech}**.
+- **{m.board.counters.absagen}** sind alle mit **{m.status.absage}**.
+
+## Nach Status filtern
+
+Brauchst du eine andere Auswahl, öffne **{m.board.filter.status}** und wähl einen oder mehrere Status aus. **{m.board.filter.reset}** hebt den Filter wieder auf.
+
+## Liste oder Kanban
+
+Auf breiten Bildschirmen, etwa am Laptop, wechselst du oben rechts zwischen **{m.board.view.liste}** und **{m.board.view.kanban}**. Im Kanban stehen deine Bewerbungen in Spalten: **{m.kanban.vorbereitung}**, **{m.kanban.unterwegs}**, **{m.kanban.gespraech}**, **{m.kanban.angebot}** und **{m.kanban.abgeschlossen}**. Die Bewerbungstafel merkt sich, welche Ansicht du gewählt hast.
+
+Auf dem Handy und anderen schmalen Bildschirmen siehst du immer die Liste.
+
+## Nachfassen
+
+Hast du dich beworben und hörst nichts, lohnt sich irgendwann eine Nachfrage. Steht eine Bewerbung seit {FOLLOW_UP_DAYS} Tagen auf **{m.status.abgeschickt}**, **{m.status.warte_auf_antwort}**, **{m.status.gespraech_vereinbart}** oder **{m.status.zweites_gespraech}**, zeigt ihre Karte **{m.card.followUp}**. Sobald du den Status änderst, beginnt die Zählung von vorn.
+
+## Demo-Daten
+
+Willst du erst einmal sehen, wie es aussieht? Auf der leeren Übersicht holt dir **{m.empty.demo}** ein paar erfundene Bewerbungen. Solange sie da sind, steht ein Hinweis über den Karten, und **{m.demo.entfernen}** räumt sie wieder weg. Deine eigenen Einträge bleiben dabei, wo sie sind.

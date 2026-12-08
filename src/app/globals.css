@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Theme: next-themes sets .light / .dark on <html>; "system" resolves to one of them. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Status tones: use as bg-tone-talk-bg / text-tone-talk-fg etc. */
+  --color-tone-idle-fg: var(--tone-idle-fg);
+  --color-tone-idle-bg: var(--tone-idle-bg);
+  --color-tone-prepared-fg: var(--tone-prepared-fg);
+  --color-tone-prepared-bg: var(--tone-prepared-bg);
+  --color-tone-sent-fg: var(--tone-sent-fg);
+  --color-tone-sent-bg: var(--tone-sent-bg);
+  --color-tone-talk-fg: var(--tone-talk-fg);
+  --color-tone-talk-bg: var(--tone-talk-bg);
+  --color-tone-offer-fg: var(--tone-offer-fg);
+  --color-tone-offer-bg: var(--tone-offer-bg);
+  --color-tone-reject-fg: var(--tone-reject-fg);
+  --color-tone-reject-bg: var(--tone-reject-bg);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* All text pairs below were checked for WCAG AA (>= 4.5:1); control borders (--input) >= 3:1. */
+:root {
+  color-scheme: light;
+  --background: #f7f7f4;
+  --foreground: #1b1f1e;
+  --card: #ffffff;
+  --card-foreground: #1b1f1e;
+  --popover: #ffffff;
+  --popover-foreground: #1b1f1e;
+  --primary: #0e6f6b;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f1ee;
+  --secondary-foreground: #1b1f1e;
+  --muted: #f0f1ee;
+  --muted-foreground: #5c6462;
+  --accent: #e3f1f0;
+  --accent-foreground: #1b1f1e;
+  --destructive: #b0261c;
+  --border: #dfe2df;
+  --input: #878f8c;
+  --ring: #0e6f6b;
+  --radius: 0.625rem;
+
+  --tone-idle-fg: #4a5250;      --tone-idle-bg: #eff1f0;
+  --tone-prepared-fg: #5b3db0;  --tone-prepared-bg: #f0ecfa;
+  --tone-sent-fg: #1c5da8;      --tone-sent-bg: #e9f1fb;
+  --tone-talk-fg: #835400;      --tone-talk-bg: #fbf1dd;
+  --tone-offer-fg: #1c7036;     --tone-offer-bg: #e6f4ea;
+  --tone-reject-fg: #b0261c;    --tone-reject-bg: #fcebe9;
+
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --header-h: 0px;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0f1312;
+  --foreground: #e7ecea;
+  --card: #171b1a;
+  --card-foreground: #e7ecea;
+  --popover: #1f2423;
+  --popover-foreground: #e7ecea;
+  --primary: #5cc2bb;
+  --primary-foreground: #0d1110;
+  --secondary: #1f2423;
+  --secondary-foreground: #e7ecea;
+  --muted: #1f2423;
+  --muted-foreground: #9aa4a1;
+  --accent: #16302e;
+  --accent-foreground: #e7ecea;
+  --destructive: #f5a39b;
+  --border: #2a302e;
+  --input: #6e7875;
+  --ring: #5cc2bb;
+
+  --tone-idle-fg: #b4bcb9;      --tone-idle-bg: #232827;
+  --tone-prepared-fg: #c2b2f5;  --tone-prepared-bg: #26213a;
+  --tone-sent-fg: #93c1f5;      --tone-sent-bg: #1b2635;
+  --tone-talk-fg: #f2c46b;      --tone-talk-bg: #30271a;
+  --tone-offer-fg: #86d7a0;     --tone-offer-bg: #1a2b20;
+  --tone-reject-fg: #f5a39b;    --tone-reject-bg: #33201f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    @apply font-heading;
+    letter-spacing: -0.01em;
+  }
+  /* One visible focus style everywhere, keyboard only. */
+  :focus-visible {
+    outline-offset: 2px;
+  }
+  /* Touch: at least 44px hit targets for shadcn controls. */
+  @media (pointer: coarse) {
+    [data-slot="button"],
+    [data-slot="toggle-group-item"],
+    [data-slot="toggle"],
+    [data-slot="select-trigger"],
+    [data-slot="input"] {
+      min-height: 44px;
+    }
+    [data-slot="button"][data-size^="icon"] {
+      min-width: 44px;
+    }
+    input, select, textarea {
+      font-size: 16px; /* no iOS zoom on focus */
+    }
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Board width follows the saved view; set on <html> by an inline script before first paint. */
+.board-container {
+  max-width: 48rem;
+}
+/* Large screens: list + docked detail panel, or Kanban; both need the room. */
+@media (min-width: 1024px) {
+  .board-container {
+    max-width: 96rem;
+  }
+}
+
+/* Focus ring wins over shadcn`s `outline-none` utilities (unlayered beats @layer).
+   Popup containers and their items are excluded: items show focus with a background highlight. */
+:focus-visible:not([role="menu"], [role="listbox"], [role="dialog"], [role="menuitem"], [role="menuitemcheckbox"], [role="option"]) {
+  outline-style: solid !important;
+  outline-width: 2px !important;
+  outline-color: var(--ring) !important;
+}

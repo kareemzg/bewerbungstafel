@@ -1,0 +1,39 @@
+import { messages as m } from "@/shared/i18n";
+import { PAUSE_TAGE } from "@/features/einstellungen";
+
+export const d = m.onboarding.daten;
+export const e = m.einstellungen;
+
+## Wo deine Einträge liegen
+
+{d.text} Du brauchst kein Konto, und die Bewerbungstafel zählt nicht mit, was du tust.
+
+Gut zu wissen:
+
+- {d.risiken[0]}
+- {d.risiken[1]}
+- {d.risiken[2]}
+
+Gegen den letzten Punkt kannst du deinen Browser bitten, die Einträge dauerhaft zu behalten: in der [Einführung](/willkommen) im Schritt „{d.titel}“ mit **{d.schuetzen}**. Viele Browser sagen beim ersten Besuch nein. Das ist kein Fehler, deine Einträge bleiben trotzdem gespeichert.
+
+## Eine Sicherung speichern
+
+Eine Sicherung ist eine Datei mit all deinen Bewerbungen. In den **{e.title}** unter **{e.daten}** speichert **{e.exportieren}** sie auf deinem Gerät. Leg sie an einen sicheren Ort, etwa in deinen Cloud-Ordner oder auf einen USB-Stick.
+
+## Erinnerung an Sicherungen
+
+Unter **{m.erinnerung.label}** stellst du ein, wie oft dich die Übersicht erinnert: **{m.erinnerung.woche}**, **{m.erinnerung.zweiWochen}**, **{m.erinnerung.monat}** oder **{m.erinnerung.aus}**. Der Hinweis erscheint nur, wenn sich seit der letzten Sicherung etwas geändert hat. Demo-Daten zählen nicht mit.
+
+Im Hinweis speichert **{m.sicherungHinweis.jetzt}** die Datei sofort. **{m.sicherungHinweis.spaeter}** blendet ihn für {PAUSE_TAGE} Tage aus.
+
+## Auf ein anderes Gerät umziehen
+
+1. Speichere auf dem alten Gerät eine Sicherung.
+2. Öffne die Bewerbungstafel auf dem neuen Gerät und wähl in den Einstellungen **{e.importieren}**.
+3. Sind dort schon Bewerbungen gespeichert, entscheidest du: **{e.importFrage.zusammenfuehren}** behält beides, und gibt es eine Bewerbung an beiden Stellen, gilt die Version aus der Datei. **{e.importFrage.ersetzen}** löscht vorher alles, was dort gespeichert ist.
+
+Direkt nach dem Import kannst du ihn mit **{m.common.undo}** zurücknehmen.
+
+## Alles löschen
+
+**{e.loeschen}** entfernt nach einer Rückfrage alle Einträge aus diesem Browser. Direkt danach geht noch **{m.common.undo}**, später hilft nur eine Sicherung. Deine Einstellungen bleiben erhalten.

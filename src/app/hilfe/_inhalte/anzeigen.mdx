@@ -1,0 +1,30 @@
+import { messages as m } from "@/shared/i18n";
+import { MAX_VORSCHLAEGE } from "@/features/stellenanzeige";
+
+## Einrichten
+
+1. Öffne die **{m.einstellungen.title}** (das Zahnrad oben rechts) und such den Abschnitt **{m.stellenanzeige.titel}**.
+2. Zieh den Knopf **{m.stellenanzeige.knopf}** in die Lesezeichenleiste deines Browsers. In den Einstellungen angeklickt macht er nichts, er wirkt nur als Lesezeichen.
+3. Ohne Ziehen, etwa auf dem Handy: Tipp auf **{m.stellenanzeige.kopieren}**, leg ein neues Lesezeichen an und füg den Code als Adresse ein.
+
+## Benutzen
+
+Öffne eine Stellenanzeige und klick auf dein Lesezeichen. Die Bewerbungstafel öffnet sich in einem neuen Tab mit einer neuen Bewerbung, in der schon **{m.fields.firma}**, **{m.fields.rolle}**, **{m.fields.ort}**, **{m.fields.modus}**, **{m.fields.typ}**, **{m.fields.gehalt}**, **{m.fields.frist}** und der Link stehen, soweit die Anzeige sie mitliefert.
+
+Unter **{m.fields.stack}** findest du bis zu {MAX_VORSCHLAEGE} Vorschläge aus dem Anzeigentext. Ein Klick übernimmt einen, **{m.form.tags.alleAdd}** alle. Die **{m.fields.luecken}** trägst du selbst ein, denn nur du weißt, was dir noch fehlt.
+
+Gespeichert ist erst, wenn du auf **{m.form.actions.anlegen}** klickst. Prüf die Angaben vorher kurz.
+
+## Welche Seiten funktionieren
+
+Das Lesezeichen liest die Stellendaten, die eine Seite für Suchmaschinen mitliefert. Das klappt etwa bei StepStone, JOIN und Personio-Karriereseiten.
+
+Indeed und Greenhouse liefern diese Daten nicht. Dort öffnet sich die Bewerbung mit dem Link zur Anzeige, und den Rest trägst du von Hand ein.
+
+## Deine Daten
+
+Die Angaben gehen direkt von der Anzeige in einen neuen Tab der Bewerbungstafel. Kein Server liest mit, und die Anzeigenseite erfährt nichts über deine anderen Bewerbungen.
+
+<Hinweis>
+Sagt dir das Formular, dass dein Lesezeichen veraltet ist? Dann lösch es und zieh den Knopf **{m.stellenanzeige.knopf}** in den Einstellungen neu in die Lesezeichenleiste. Erst das neue Lesezeichen bringt Stack-Vorschläge mit.
+</Hinweis>
