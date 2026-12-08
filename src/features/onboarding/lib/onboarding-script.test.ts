@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ONBOARDING_SCRIPT } from "./onboarding-script";
+import { ONBOARDING_SCRIPT, onboardingScript } from "./onboarding-script";
 
 /** Runs the script against a stand-in `location` (jsdom's can't be navigated) and the real localStorage. */
-function run(pathname = "/", hash = "", storage: Storage = localStorage) {
+function run(pathname = "/", hash = "", storage: Storage = localStorage, script = ONBOARDING_SCRIPT) {
   const replace = vi.fn();
-  new Function("location", "localStorage", ONBOARDING_SCRIPT)({ pathname, hash, replace }, storage);
+  new Function("location", "localStorage", script)({ pathname, hash, replace }, storage);
   return replace;
 }
 
@@ -43,6 +43,22 @@ describe("ONBOARDING_SCRIPT", () => {
 
   it("does nothing on other pages", () => {
     expect(run("/willkommen")).not.toHaveBeenCalled();
+  });
+
+  describe("under a base path, as on GitHub Pages", () => {
+    const script = onboardingScript("/bewerbungstafel");
+    const runBelow = (pathname: string) => run(pathname, "", localStorage, script);
+
+    it.each(["/bewerbungstafel", "/bewerbungstafel/", "/bewerbungstafel/index.html"])(
+      "sends a first visit to %s on to onboarding below the base path",
+      (path) => {
+        expect(runBelow(path)).toHaveBeenCalledWith("/bewerbungstafel/willkommen");
+      },
+    );
+
+    it.each(["/", "/bewerbungstafel/willkommen", "/bewerbungstafel/hilfe"])("does nothing on %s", (path) => {
+      expect(runBelow(path)).not.toHaveBeenCalled();
+    });
   });
 
   it("stays when storage can't be written, so it never loops", () => {

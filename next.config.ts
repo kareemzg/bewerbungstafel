@@ -3,6 +3,8 @@ import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   output: "export",
+  // "" locally; "/bewerbungstafel" when built for GitHub Pages (see .github/workflows/pages.yml).
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
   images: { unoptimized: true },
   reactStrictMode: true,
   poweredByHeader: false,

@@ -43,6 +43,8 @@ Then open <http://localhost:3000>.
 
 `pnpm build` writes a fully static site to `out/`, which any static host can serve. The host must serve pages without the `.html` extension: for example, `/hilfe` must return `hilfe.html`. Many static hosts do this by default; check yours before you deploy.
 
+The live version runs on GitHub Pages at <https://kareemzg.github.io/bewerbungstafel/>. Every push to `main` runs the checks and deploys through [`.github/workflows/pages.yml`](.github/workflows/pages.yml). To serve the app under a subpath, set `NEXT_PUBLIC_BASE_PATH` when building, for example `NEXT_PUBLIC_BASE_PATH=/bewerbungstafel pnpm build`.
+
 ## Tech stack
 
 - [Next.js](https://nextjs.org) 16 (App Router, static export), TypeScript
